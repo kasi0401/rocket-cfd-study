@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      functions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+forcesBody
+{
+    type            forces;
+    libs            ("libforces.so");
+    writeControl    runTime;
+    writeInterval   0.008;
+    log             no;
+    patches         (rocket);
+    rho             rhoInf;
+    rhoInf          1.225000;
+    CofR            (2.55 0 0);
+}
+
+slicesAnim
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    writeControl    runTime;
+    writeInterval   0.02;
+    surfaceFormat   raw;
+    fields          (p U);
+    interpolationScheme cellPoint;
+    surfaces
+    {
+        xSlice
+        {
+            type            cutPlane;
+            point           (2.80 0 0);
+            normal          (1 0 0);
+            interpolate     true;
+        }
+        ySlice
+        {
+            type            cutPlane;
+            point           (0 0 0);
+            normal          (0 1 0);
+            interpolate     true;
+        }
+    }
+}

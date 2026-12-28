@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Temporary / regenerable OpenFOAM staging runs
+openfoam_runs/
+processor*/
+
+# Heavy binary ParaView time folders (keep locally for 3-D playback; ~1.4 GB).
+# Folder `0/`, `constant/`, `system/`, `postProcessing/`, `rocket.foam`, and the HD MP4 ARE committed.
+Openfoam sim results/0.*/
+Openfoam sim results/1/
+Openfoam sim results/1.*/
+Openfoam sim results/2/
+Openfoam sim results/2.*/
+
+# OS / Word temp lock files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx

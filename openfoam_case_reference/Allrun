@@ -1,0 +1,16 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+. /opt/openfoam14/etc/bashrc
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+runApplication surfaceFeatures
+runApplication blockMesh
+runApplication decomposePar -copyZero
+runParallel snappyHexMesh
+runApplication reconstructPar -constant
+rm -rf processor*
+runApplication checkMesh
+runApplication decomposePar -copyZero
+runParallel potentialFoam
+runParallel foamRun
+runApplication reconstructPar -latestTime

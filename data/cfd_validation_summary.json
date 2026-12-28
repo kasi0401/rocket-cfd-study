@@ -1,0 +1,33 @@
+{
+  "n_mesh_study_cases": 3,
+  "n_sweep_cases": 19,
+  "alpha_range_deg": [
+    0.0,
+    90.0
+  ],
+  "max_body_vs_wind_CD_residual": 2.8162290188760153e-07,
+  "max_body_vs_wind_CL_residual": 3.9855885991535445e-07,
+  "gci_CD": {
+    "mode": "monotonic",
+    "r21": 2.2467958831229127,
+    "r32": 1.3438271829802972,
+    "p_order": 2.5491853853850985,
+    "f_ext21": 0.29067591580025764,
+    "e_a21_pct": 11.079137035216274,
+    "e_a32_pct": 12.842699989556984,
+    "GCI_fine_pct": 2.0146527413059223,
+    "GCI_medium_pct": 14.281326647274714
+  },
+  "gci_Cm": {
+    "mode": "oscillatory_or_non_monotonic",
+    "r21": 2.2467958831229127,
+    "r32": 1.3438271829802972,
+    "p_order": NaN,
+    "f_ext21": NaN,
+    "e_a21_pct": 6.551494612151913,
+    "GCI_fine_pct": NaN,
+    "GCI_medium_pct": NaN
+  },
+  "alpha0_CN": 3.0411580459335095e-05,
+  "alpha0_Cm": -0.00014764588643701059
+}

@@ -1,0 +1,89 @@
+{
+  "checks": [
+    {
+      "test": "tail_first_vertical_drag_sign",
+      "passed": false,
+      "detail": "Fa_x=5.796e-03 N, Fa_z=48.033 N, Ma=2.814e-02 N*m, alpha=0.000 deg"
+    },
+    {
+      "test": "crosswind_lateral_force_sign",
+      "passed": true,
+      "detail": "Fa_x=371.672 N, Fa_z=42.801 N, Ma=217.595 N*m, alpha=90.000 deg"
+    },
+    {
+      "test": "aero_crosswind_antisymmetry",
+      "passed": true,
+      "detail": "sum(Fa_x)=0.00e+00, diff(Fa_z)=0.00e+00, sum(Ma)=0.00e+00"
+    },
+    {
+      "test": "cg_shift_moment_transfer",
+      "passed": true,
+      "detail": "|M_shifted - (M_0 - 0.25*Fn)|=0.00e+00 N*m"
+    },
+    {
+      "test": "PID_cfd_dt_convergence_0.01_vs_0.005",
+      "passed": true,
+      "detail": "|dErr|=0.0001 m, |dVel|=0.0054 m/s, |dTilt|=0.0005 deg, max|dm_res|=6.11e-12 kg"
+    },
+    {
+      "test": "LQR_cfd_dt_convergence_0.01_vs_0.005",
+      "passed": true,
+      "detail": "|dErr|=0.0318 m, |dVel|=0.0090 m/s, |dTilt|=0.0006 deg, max|dm_res|=6.57e-12 kg"
+    }
+  ],
+  "dt_convergence_cfd": {
+    "PID": [
+      {
+        "dt_s": 0.02,
+        "err_m": 0.8805690478618602,
+        "vel_m_s": 1.0301728054959913,
+        "tilt_deg": 0.3286752312225568,
+        "fuel_kg": 210.00906263991448,
+        "mass_res_kg": -1.8758328224066645e-12
+      },
+      {
+        "dt_s": 0.01,
+        "err_m": 0.8807506993595416,
+        "vel_m_s": 1.0195356511209819,
+        "tilt_deg": 0.3277727272530983,
+        "fuel_kg": 209.89528217782586,
+        "mass_res_kg": -2.4158453015843406e-12
+      },
+      {
+        "dt_s": 0.005,
+        "err_m": 0.88085754796117,
+        "vel_m_s": 1.014092982534133,
+        "tilt_deg": 0.32732117771122066,
+        "fuel_kg": 209.86835241480318,
+        "mass_res_kg": -6.110667527536862e-12
+      }
+    ],
+    "LQR": [
+      {
+        "dt_s": 0.02,
+        "err_m": 3.135904552899104,
+        "vel_m_s": 1.0589793350739711,
+        "tilt_deg": 0.38232028812107105,
+        "fuel_kg": 208.28754784544492,
+        "mass_res_kg": 2.8421709430404007e-12
+      },
+      {
+        "dt_s": 0.01,
+        "err_m": 3.203483112071672,
+        "vel_m_s": 1.0413459455785776,
+        "tilt_deg": 0.38361822844319365,
+        "fuel_kg": 208.23930960564869,
+        "mass_res_kg": -6.565414878423326e-12
+      },
+      {
+        "dt_s": 0.005,
+        "err_m": 3.235292957272306,
+        "vel_m_s": 1.032359280466137,
+        "tilt_deg": 0.3842536607216883,
+        "fuel_kg": 208.1853018990664,
+        "mass_res_kg": 5.030642569181509e-12
+      }
+    ]
+  },
+  "overall_pass": false
+}

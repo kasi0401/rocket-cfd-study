@@ -1,0 +1,121 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    rocket
+    {
+        type triSurface;
+        file "rocket.stl";
+    }
+    wakeBox
+    {
+        type box;
+        min (-3.0 0.0 -5.0);
+        max (14.0 4.0  8.0);
+    }
+    nearBox
+    {
+        type box;
+        min (-1.5 0.0 -2.0);
+        max ( 8.5 2.0  2.5);
+    }
+};
+
+castellatedMeshControls
+{
+    maxLocalCells       200000;
+    maxGlobalCells      900000;
+    minRefinementCells  10;
+    maxLoadUnbalance    0.10;
+    nCellsBetweenLevels 3;
+
+    features
+    (
+        { file "rocket.eMesh"; level 5; }
+    );
+
+    refinementSurfaces
+    {
+        rocket
+        {
+            level (4 5);
+            patchInfo
+            {
+                type wall;
+            }
+        }
+    }
+
+    resolveFeatureAngle 30;
+
+    refinementRegions
+    {
+        wakeBox { mode inside; level 2; }
+        nearBox { mode inside; level 3; }
+    }
+
+    insidePoint (-10.31 5.17 5.23);
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch        3;
+    tolerance           2.0;
+    nSolveIter          30;
+    nRelaxIter          5;
+    nFeatureSnapIter    10;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes       true;
+    layers
+    {
+        rocket { nSurfaceLayers 4; }
+    }
+    expansionRatio      1.2;
+    finalLayerThickness 0.45;
+    minThickness        0.10;
+    nGrow               0;
+    featureAngle        110;
+    slipFeatureAngle    30;
+    nRelaxIter          5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals      3;
+    nSmoothThickness    10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedianAxisAngle  90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter          50;
+}
+
+meshQualityControls
+{
+    #include "meshQualityDict"
+}
+
+writeFlags ();
+mergeTolerance 1e-6;

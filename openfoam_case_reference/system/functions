@@ -1,0 +1,75 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      functions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+forcesBody
+{
+    type            forces;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    log             no;
+    patches         (rocket);
+    rho             rhoInf;
+    rhoInf          1.225000;
+    CofR            (2.550000 0 0);
+}
+
+forceCoeffsWind
+{
+    type            forceCoeffs;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    log             no;
+    patches         (rocket);
+    rho             rhoInf;
+    rhoInf          1.225000;
+    liftDir         (-0.10452846 0.00000000 0.99452190);
+    dragDir         (0.99452190 0.00000000 0.10452846);
+    CofR            (2.550000 0 0);
+    pitchAxis       (0 1 0);
+    magUInf         20.000000;
+    lRef            1.000000;
+    Aref            0.39269908;
+}
+
+cutPlaneSym
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    writeControl    writeTime;
+    surfaceFormat   raw;
+    fields          (p U);
+    interpolationScheme cellPoint;
+    surfaces
+    {
+        ySlice
+        {
+            type            cutPlane;
+            point           (0 0.015 0);
+            normal          (0 1 0);
+            interpolate     true;
+        }
+    }
+}
+
+yPlusRocket
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+    log             yes;
+}

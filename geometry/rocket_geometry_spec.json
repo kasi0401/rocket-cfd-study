@@ -1,0 +1,72 @@
+{
+  "name": "Representative Reusable VTVL Rocket Body (Finless, Plume-Off)",
+  "disclaimer": "Generic representative research geometry; not a real proprietary launch vehicle.",
+  "total_length_m": 6.0,
+  "max_diameter_m": 1.0,
+  "fineness_ratio_L_over_D": 6.0,
+  "S_ref_m2": 0.7853981633974483,
+  "L_ref_m": 1.0,
+  "gimbal_pivot_x_m": 0.55,
+  "nominal_cg_x_m": 2.55,
+  "gimbal_arm_lg_m": 2.0,
+  "baseline_initial_mass_kg": 2000.0,
+  "baseline_initial_Iyy_kg_m2": 2500.0,
+  "sections": {
+    "nozzle_exit_cap_m": [
+      0.0,
+      0.02
+    ],
+    "bell_nozzle_m": [
+      0.02,
+      0.42
+    ],
+    "aft_collar_m": [
+      0.42,
+      0.55
+    ],
+    "boattail_fairing_m": [
+      0.55,
+      1.05
+    ],
+    "cylindrical_fuselage_m": [
+      1.05,
+      4.6
+    ],
+    "tangent_ogive_nose_m": [
+      4.6,
+      5.965
+    ],
+    "nose_tip_cap_m": [
+      5.965,
+      6.0
+    ]
+  },
+  "mesh_verification": {
+    "vertices": 13730,
+    "triangles": 27456,
+    "watertight": true,
+    "non_manifold_edges": 0,
+    "unmatched_edges": 0,
+    "enclosed_volume_m3": 3.8008337313132663,
+    "wetted_surface_area_m2": 17.038995081403193,
+    "geometric_centroid_m": [
+      2.9511124337820704,
+      -8.584897103768056e-17,
+      2.75252109329909e-16
+    ],
+    "bbox_min_m": [
+      0.0,
+      -0.5,
+      -0.5
+    ],
+    "bbox_max_m": [
+      6.0,
+      0.5,
+      0.5
+    ]
+  },
+  "files": {
+    "openfoam_stl_x_axial": "rocket_vtvl_body.stl",
+    "cad_stl_z_up": "rocket_vtvl_body_z_up.stl"
+  }
+}

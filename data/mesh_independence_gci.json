@@ -1,0 +1,24 @@
+{
+  "CD": {
+    "mode": "monotonic",
+    "r21": 2.2467958831229127,
+    "r32": 1.3438271829802972,
+    "p_order": 2.5491853853850985,
+    "f_ext21": 0.29067591580025764,
+    "e_a21_pct": 11.079137035216274,
+    "e_a32_pct": 12.842699989556984,
+    "GCI_fine_pct": 2.0146527413059223,
+    "GCI_medium_pct": 14.281326647274714
+  },
+  "Cm_OF": {
+    "mode": "oscillatory_or_non_monotonic",
+    "r21": 2.2467958831229127,
+    "r32": 1.3438271829802972,
+    "p_order": NaN,
+    "f_ext21": NaN,
+    "e_a21_pct": 6.551494612151913,
+    "GCI_fine_pct": NaN,
+    "GCI_medium_pct": NaN
+  },
+  "note": "Celik/Roache GCI at alpha=6 deg, U=20 m/s"
+}
